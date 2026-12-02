@@ -1,0 +1,23 @@
+# 使用 CocoaPods 官方 CDN，提高 pod 安装和更新速度
+source 'https://cdn.cocoapods.org/'
+
+install! 'cocoapods', :warn_for_unused_master_specs_repo => false
+
+platform :ios, '15.0'
+
+target 'ZHHPlayer_Example' do
+  use_frameworks!
+
+  # 默认模块仅包含 v1 的 Session / Engine / Host / Coordinator 架构。
+  pod 'ZHHPlayer', :path => '../'
+  
+  # 图片处理
+  pod 'Kingfisher'     # 图片下载 & 缓存
+
+  pod 'SnapKit'        # 自动布局 DSL
+  pod 'ZHHTextKit'
+  pod 'LookinServer', :subspecs => ['Swift'], :configurations => ['Debug']
+  target 'ZHHPlayer_Tests' do
+    inherit! :search_paths
+  end
+end

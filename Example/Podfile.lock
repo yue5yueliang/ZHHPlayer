@@ -1,0 +1,41 @@
+PODS:
+  - Kingfisher (8.16.0)
+  - LookinServer/Core (1.2.8)
+  - LookinServer/Swift (1.2.8):
+    - LookinServer/Core
+  - SnapKit (5.7.1)
+  - ZHHPlayer (1.0.0-alpha.1):
+    - ZHHPlayer/Source (= 1.0.0-alpha.1)
+  - ZHHPlayer/Source (1.0.0-alpha.1)
+  - ZHHTextKit (1.0.5):
+    - ZHHTextKit/Source (= 1.0.5)
+  - ZHHTextKit/Source (1.0.5)
+
+DEPENDENCIES:
+  - Kingfisher
+  - LookinServer/Swift
+  - SnapKit
+  - ZHHPlayer (from `../`)
+  - ZHHTextKit
+
+SPEC REPOS:
+  trunk:
+    - Kingfisher
+    - LookinServer
+    - SnapKit
+    - ZHHTextKit
+
+EXTERNAL SOURCES:
+  ZHHPlayer:
+    :path: "../"
+
+SPEC CHECKSUMS:
+  Kingfisher: b329a33a08cbdc616d53629d08b4eef8eacd865a
+  LookinServer: 1b2b61c6402ae29fa22182d48f5cd067b4e99e80
+  SnapKit: d612e99e678a2d3b95bf60b0705ed0a35c03484a
+  ZHHPlayer: cb2879e6514a80fed82c702c47a893225022d797
+  ZHHTextKit: fbf01eb27334b8f35cbaddffb738957bced0a59d
+
+PODFILE CHECKSUM: 06c8eed9fc170d0de451b15aa33db2110d5bf9a8
+
+COCOAPODS: 1.16.2

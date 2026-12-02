@@ -1,0 +1,944 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		234C81CD9EB10CA4440329F3 /* Pods_ZHHPlayer_Example.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B26BD0964EBD28551B8CB777 /* Pods_ZHHPlayer_Example.framework */; };
+		42ADECD6E6A36ABF90CE8539 /* Pods_ZHHPlayer_Tests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = FCB87078BDC2945A24D40E2B /* Pods_ZHHPlayer_Tests.framework */; };
+		607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACD51AFB9204008FA782 /* AppDelegate.swift */; };
+		607FACDD1AFB9204008FA782 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDC1AFB9204008FA782 /* Images.xcassets */; };
+		607FACE01AFB9204008FA782 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDE1AFB9204008FA782 /* LaunchScreen.xib */; };
+		607FACEC1AFB9204008FA782 /* Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACEB1AFB9204008FA782 /* Tests.swift */; };
+		E10000021AFB9204008FA782 /* MockPlayerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000011AFB9204008FA782 /* MockPlayerEngine.swift */; };
+		A20000011AFB9204008FA782 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000001AFB9204008FA782 /* SceneDelegate.swift */; };
+		A20000711AFB9204008FA782 /* data.json in Resources */ = {isa = PBXBuildFile; fileRef = A20000701AFB9204008FA782 /* data.json */; };
+		C10000000000000000000001 /* BasicPlayerDemoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000002 /* BasicPlayerDemoViewController.swift */; };
+		C10000000000000000000003 /* ListAutoPlayDemoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000004 /* ListAutoPlayDemoViewController.swift */; };
+		D10000011AFB9204008FA782 /* ZHHMediaScrollView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF7A8F230B691D100924219 /* ZHHMediaScrollView.swift */; };
+		D10000021AFB9204008FA782 /* ZHHMediaScrollViewCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF7A8F330B691D100924219 /* ZHHMediaScrollViewCell.swift */; };
+		D10000031AFB9204008FA782 /* SlotTray.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF7A8F730B7E2D600924219 /* SlotTray.swift */; };
+		D10000041AFB9204008FA782 /* LoadMorePending.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF7A8F930B833B100924219 /* LoadMorePending.swift */; };
+		D10000051AFB9204008FA782 /* TransientState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF7A8FA30B833B100924219 /* TransientState.swift */; };
+		D10000061AFB9204008FA782 /* ZHHMediaScrollView+PagerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF7A90030B7A20100924219 /* ZHHMediaScrollView+PagerState.swift */; };
+		D10000071AFB9204008FA782 /* ZHHMediaScrollView+Reuse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF7A90230B7A20100924219 /* ZHHMediaScrollView+Reuse.swift */; };
+		D10000081AFB9204008FA782 /* ZHHMediaScrollView+Slots.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF7A90430B7A20100924219 /* ZHHMediaScrollView+Slots.swift */; };
+		D10000091AFB9204008FA782 /* ZHHMediaScrollView+Scroll.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF7A90630B7A20100924219 /* ZHHMediaScrollView+Scroll.swift */; };
+		D100000A1AFB9204008FA782 /* ZHHMediaScrollView+Display.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF7A90830B7A30100924219 /* ZHHMediaScrollView+Display.swift */; };
+		D100000B1AFB9204008FA782 /* PlayerMediaItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000021AFB9204008FA782 /* PlayerMediaItem.swift */; };
+		D100000C1AFB9204008FA782 /* PlayerDemoViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000041AFB9204008FA782 /* PlayerDemoViewModel.swift */; };
+		D100000D1AFB9204008FA782 /* PlayerListCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000061AFB9204008FA782 /* PlayerListCell.swift */; };
+		D100000E1AFB9204008FA782 /* PlayerSectionHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000081AFB9204008FA782 /* PlayerSectionHeaderView.swift */; };
+		D100000F1AFB9204008FA782 /* PlayerDemoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000A1AFB9204008FA782 /* PlayerDemoViewController.swift */; };
+		D10000101AFB9204008FA782 /* ListAutoplayViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200000E1AFB9204008FA782 /* ListAutoplayViewController.swift */; };
+		D10000111AFB9204008FA782 /* DemoMediaCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000151AFB9204008FA782 /* DemoMediaCatalog.swift */; };
+		D10000151AFB9204008FA782 /* DemoOtherCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200001D1AFB9204008FA782 /* DemoOtherCell.swift */; };
+		D10000161AFB9204008FA782 /* PlayerCollectionCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200001F1AFB9204008FA782 /* PlayerCollectionCell.swift */; };
+		D10000171AFB9204008FA782 /* DouyinControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000211AFB9204008FA782 /* DouyinControlView.swift */; };
+		D10000181AFB9204008FA782 /* CustomControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000231AFB9204008FA782 /* CustomControlView.swift */; };
+		D10000191AFB9204008FA782 /* ADControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000251AFB9204008FA782 /* ADControlView.swift */; };
+		D100001A1AFB9204008FA782 /* TableAutoPlayViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000271AFB9204008FA782 /* TableAutoPlayViewController.swift */; };
+		D100001C1AFB9204008FA782 /* ScrollViewPlayerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200002B1AFB9204008FA782 /* ScrollViewPlayerViewController.swift */; };
+		D100001D1AFB9204008FA782 /* TableClickPlayViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200002D1AFB9204008FA782 /* TableClickPlayViewController.swift */; };
+		D100001E1AFB9204008FA782 /* TableLightViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200002F1AFB9204008FA782 /* TableLightViewController.swift */; };
+		D100001F1AFB9204008FA782 /* TableWeChatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000311AFB9204008FA782 /* TableWeChatViewController.swift */; };
+		D10000201AFB9204008FA782 /* TableMixViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000331AFB9204008FA782 /* TableMixViewController.swift */; };
+		D10000211AFB9204008FA782 /* TableSmallFloatViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000351AFB9204008FA782 /* TableSmallFloatViewController.swift */; };
+		D10000221AFB9204008FA782 /* TableHeaderPlayerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000391AFB9204008FA782 /* TableHeaderPlayerViewController.swift */; };
+		D10000231AFB9204008FA782 /* DouyinHomeGridViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200003B1AFB9204008FA782 /* DouyinHomeGridViewController.swift */; };
+		D10000241AFB9204008FA782 /* HorizontalCollectionViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200003F1AFB9204008FA782 /* HorizontalCollectionViewController.swift */; };
+		D10000271AFB9204008FA782 /* FullScreenPlayerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000451AFB9204008FA782 /* FullScreenPlayerViewController.swift */; };
+		D10000281AFB9204008FA782 /* CustomControlDemoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000471AFB9204008FA782 /* CustomControlDemoViewController.swift */; };
+		D10000291AFB9204008FA782 /* ADPlayerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000491AFB9204008FA782 /* ADPlayerViewController.swift */; };
+		D100002B1AFB9204008FA782 /* DemoTableCellLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000601AFB9204008FA782 /* DemoTableCellLayout.swift */; };
+		D100002C1AFB9204008FA782 /* DemoDouyinCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000621AFB9204008FA782 /* DemoDouyinCell.swift */; };
+		D100002D1AFB9204008FA782 /* DemoTableHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000641AFB9204008FA782 /* DemoTableHeaderView.swift */; };
+		D100002F1AFB9204008FA782 /* DemoWeChatControlView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000681AFB9204008FA782 /* DemoWeChatControlView.swift */; };
+		D10000301AFB9204008FA782 /* ListStrategyLabViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000801AFB9204008FA782 /* ListStrategyLabViewController.swift */; };
+		D10000311AFB9204008FA782 /* ShortVideoDemoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000821AFB9204008FA782 /* ShortVideoDemoViewController.swift */; };
+		D10000321AFB9204008FA782 /* RotationLabViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000841AFB9204008FA782 /* RotationLabViewController.swift */; };
+		D10000331AFB9204008FA782 /* DemoMediaScrollDouyinCell.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000901AFB9204008FA782 /* DemoMediaScrollDouyinCell.swift */; };
+		D10000341AFB9204008FA782 /* MediaScrollDouyinViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000921AFB9204008FA782 /* MediaScrollDouyinViewController.swift */; };
+		D10000351AFB9204008FA782 /* ZHHIconTitleButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000941AFB9204008FA782 /* ZHHIconTitleButton.swift */; };
+		D10000361AFB9204008FA782 /* DemoSeekHudView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000961AFB9204008FA782 /* DemoSeekHudView.swift */; };
+		D10000371AFB9204008FA782 /* DemoDouyinProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000981AFB9204008FA782 /* DemoDouyinProgressView.swift */; };
+		D10000381AFB9204008FA782 /* DemoCommon.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200009A1AFB9204008FA782 /* DemoCommon.swift */; };
+		E10000000000000000000001 /* DemoImageLoading.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000002 /* DemoImageLoading.swift */; };
+		D100003A1AFB9204008FA782 /* ClickPlayListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D100003B1AFB9204008FA782 /* ClickPlayListViewController.swift */; };
+		D100003C1AFB9204008FA782 /* BaseListPlayerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D100003D1AFB9204008FA782 /* BaseListPlayerViewController.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		607FACE61AFB9204008FA782 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 607FACC81AFB9204008FA782 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 607FACCF1AFB9204008FA782;
+			remoteInfo = ZHHPlayer;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		1D5A03B65EADA0B479CFF906 /* README.md */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = net.daringfireball.markdown; name = README.md; path = ../README.md; sourceTree = "<group>"; };
+		5ED5A11519933143C1EFF34B /* LICENSE */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = LICENSE; path = ../LICENSE; sourceTree = "<group>"; };
+		607FACD01AFB9204008FA782 /* ZHHPlayer_Example.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = ZHHPlayer_Example.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		607FACD41AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		607FACD51AFB9204008FA782 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
+		607FACDC1AFB9204008FA782 /* Images.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Images.xcassets; sourceTree = "<group>"; };
+		607FACDF1AFB9204008FA782 /* Base */ = {isa = PBXFileReference; lastKnownFileType = file.xib; name = Base; path = Base.lproj/LaunchScreen.xib; sourceTree = "<group>"; };
+		607FACE51AFB9204008FA782 /* ZHHPlayer_Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ZHHPlayer_Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		607FACEA1AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		607FACEB1AFB9204008FA782 /* Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests.swift; sourceTree = "<group>"; };
+		E10000011AFB9204008FA782 /* MockPlayerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockPlayerEngine.swift; sourceTree = "<group>"; };
+		71AAAA1830B7D2D6B0573DE3 /* Pods-ZHHPlayer_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ZHHPlayer_Example.debug.xcconfig"; path = "Target Support Files/Pods-ZHHPlayer_Example/Pods-ZHHPlayer_Example.debug.xcconfig"; sourceTree = "<group>"; };
+		7246C54218C4E1B07645608F /* Pods-ZHHPlayer_Tests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ZHHPlayer_Tests.release.xcconfig"; path = "Target Support Files/Pods-ZHHPlayer_Tests/Pods-ZHHPlayer_Tests.release.xcconfig"; sourceTree = "<group>"; };
+		7EF7A8F230B691D100924219 /* ZHHMediaScrollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZHHMediaScrollView.swift; sourceTree = "<group>"; };
+		7EF7A8F330B691D100924219 /* ZHHMediaScrollViewCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZHHMediaScrollViewCell.swift; sourceTree = "<group>"; };
+		7EF7A8F730B7E2D600924219 /* SlotTray.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SlotTray.swift; sourceTree = "<group>"; };
+		7EF7A8F930B833B100924219 /* LoadMorePending.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LoadMorePending.swift; sourceTree = "<group>"; };
+		7EF7A8FA30B833B100924219 /* TransientState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TransientState.swift; sourceTree = "<group>"; };
+		7EF7A90030B7A20100924219 /* ZHHMediaScrollView+PagerState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ZHHMediaScrollView+PagerState.swift"; sourceTree = "<group>"; };
+		7EF7A90230B7A20100924219 /* ZHHMediaScrollView+Reuse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ZHHMediaScrollView+Reuse.swift"; sourceTree = "<group>"; };
+		7EF7A90430B7A20100924219 /* ZHHMediaScrollView+Slots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ZHHMediaScrollView+Slots.swift"; sourceTree = "<group>"; };
+		7EF7A90630B7A20100924219 /* ZHHMediaScrollView+Scroll.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ZHHMediaScrollView+Scroll.swift"; sourceTree = "<group>"; };
+		7EF7A90830B7A30100924219 /* ZHHMediaScrollView+Display.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "ZHHMediaScrollView+Display.swift"; sourceTree = "<group>"; };
+		82AF8322FAA2BC5A0AC93E65 /* Pods-ZHHPlayer_Tests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ZHHPlayer_Tests.debug.xcconfig"; path = "Target Support Files/Pods-ZHHPlayer_Tests/Pods-ZHHPlayer_Tests.debug.xcconfig"; sourceTree = "<group>"; };
+		A20000001AFB9204008FA782 /* SceneDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SceneDelegate.swift; sourceTree = "<group>"; };
+		A20000021AFB9204008FA782 /* PlayerMediaItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerMediaItem.swift; sourceTree = "<group>"; };
+		A20000041AFB9204008FA782 /* PlayerDemoViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerDemoViewModel.swift; sourceTree = "<group>"; };
+		A20000061AFB9204008FA782 /* PlayerListCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerListCell.swift; sourceTree = "<group>"; };
+		A20000081AFB9204008FA782 /* PlayerSectionHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerSectionHeaderView.swift; sourceTree = "<group>"; };
+		A200000A1AFB9204008FA782 /* PlayerDemoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerDemoViewController.swift; sourceTree = "<group>"; };
+		A200000E1AFB9204008FA782 /* ListAutoplayViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListAutoplayViewController.swift; sourceTree = "<group>"; };
+		A20000151AFB9204008FA782 /* DemoMediaCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoMediaCatalog.swift; sourceTree = "<group>"; };
+		A200001D1AFB9204008FA782 /* DemoOtherCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoOtherCell.swift; sourceTree = "<group>"; };
+		A200001F1AFB9204008FA782 /* PlayerCollectionCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PlayerCollectionCell.swift; sourceTree = "<group>"; };
+		A20000211AFB9204008FA782 /* DouyinControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DouyinControlView.swift; sourceTree = "<group>"; };
+		A20000231AFB9204008FA782 /* CustomControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomControlView.swift; sourceTree = "<group>"; };
+		A20000251AFB9204008FA782 /* ADControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ADControlView.swift; sourceTree = "<group>"; };
+		A20000271AFB9204008FA782 /* TableAutoPlayViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableAutoPlayViewController.swift; sourceTree = "<group>"; };
+		A200002B1AFB9204008FA782 /* ScrollViewPlayerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScrollViewPlayerViewController.swift; sourceTree = "<group>"; };
+		A200002D1AFB9204008FA782 /* TableClickPlayViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableClickPlayViewController.swift; sourceTree = "<group>"; };
+		A200002F1AFB9204008FA782 /* TableLightViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableLightViewController.swift; sourceTree = "<group>"; };
+		A20000311AFB9204008FA782 /* TableWeChatViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableWeChatViewController.swift; sourceTree = "<group>"; };
+		A20000331AFB9204008FA782 /* TableMixViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableMixViewController.swift; sourceTree = "<group>"; };
+		A20000351AFB9204008FA782 /* TableSmallFloatViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableSmallFloatViewController.swift; sourceTree = "<group>"; };
+		A20000391AFB9204008FA782 /* TableHeaderPlayerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TableHeaderPlayerViewController.swift; sourceTree = "<group>"; };
+		A200003B1AFB9204008FA782 /* DouyinHomeGridViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DouyinHomeGridViewController.swift; sourceTree = "<group>"; };
+		A200003F1AFB9204008FA782 /* HorizontalCollectionViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HorizontalCollectionViewController.swift; sourceTree = "<group>"; };
+		A20000451AFB9204008FA782 /* FullScreenPlayerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullScreenPlayerViewController.swift; sourceTree = "<group>"; };
+		A20000471AFB9204008FA782 /* CustomControlDemoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CustomControlDemoViewController.swift; sourceTree = "<group>"; };
+		A20000491AFB9204008FA782 /* ADPlayerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ADPlayerViewController.swift; sourceTree = "<group>"; };
+		A20000601AFB9204008FA782 /* DemoTableCellLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoTableCellLayout.swift; sourceTree = "<group>"; };
+		A20000621AFB9204008FA782 /* DemoDouyinCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoDouyinCell.swift; sourceTree = "<group>"; };
+		A20000641AFB9204008FA782 /* DemoTableHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoTableHeaderView.swift; sourceTree = "<group>"; };
+		A20000681AFB9204008FA782 /* DemoWeChatControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoWeChatControlView.swift; sourceTree = "<group>"; };
+		A20000701AFB9204008FA782 /* data.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = data.json; sourceTree = "<group>"; };
+		A20000801AFB9204008FA782 /* ListStrategyLabViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListStrategyLabViewController.swift; sourceTree = "<group>"; };
+		A20000821AFB9204008FA782 /* ShortVideoDemoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortVideoDemoViewController.swift; sourceTree = "<group>"; };
+		A20000841AFB9204008FA782 /* RotationLabViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RotationLabViewController.swift; sourceTree = "<group>"; };
+		A20000901AFB9204008FA782 /* DemoMediaScrollDouyinCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoMediaScrollDouyinCell.swift; sourceTree = "<group>"; };
+		A20000921AFB9204008FA782 /* MediaScrollDouyinViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaScrollDouyinViewController.swift; sourceTree = "<group>"; };
+		A20000941AFB9204008FA782 /* ZHHIconTitleButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZHHIconTitleButton.swift; sourceTree = "<group>"; };
+		A20000961AFB9204008FA782 /* DemoSeekHudView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoSeekHudView.swift; sourceTree = "<group>"; };
+		A20000981AFB9204008FA782 /* DemoDouyinProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoDouyinProgressView.swift; sourceTree = "<group>"; };
+		A200009A1AFB9204008FA782 /* DemoCommon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoCommon.swift; sourceTree = "<group>"; };
+		E10000000000000000000002 /* DemoImageLoading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoImageLoading.swift; sourceTree = "<group>"; };
+		B26BD0964EBD28551B8CB777 /* Pods_ZHHPlayer_Example.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ZHHPlayer_Example.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		BD4BC65ED2F15858053C2A6A /* Pods-ZHHPlayer_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ZHHPlayer_Example.release.xcconfig"; path = "Target Support Files/Pods-ZHHPlayer_Example/Pods-ZHHPlayer_Example.release.xcconfig"; sourceTree = "<group>"; };
+		C10000000000000000000002 /* BasicPlayerDemoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BasicPlayerDemoViewController.swift; sourceTree = "<group>"; };
+		C10000000000000000000004 /* ListAutoPlayDemoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListAutoPlayDemoViewController.swift; sourceTree = "<group>"; };
+		D100003B1AFB9204008FA782 /* ClickPlayListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickPlayListViewController.swift; sourceTree = "<group>"; };
+		D100003D1AFB9204008FA782 /* BaseListPlayerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseListPlayerViewController.swift; sourceTree = "<group>"; };
+		F1B1F2796F7A8141ABE6CE24 /* ZHHPlayer.podspec */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = ZHHPlayer.podspec; path = ../ZHHPlayer.podspec; sourceTree = "<group>"; };
+		FCB87078BDC2945A24D40E2B /* Pods_ZHHPlayer_Tests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ZHHPlayer_Tests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		607FACCD1AFB9204008FA782 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				234C81CD9EB10CA4440329F3 /* Pods_ZHHPlayer_Example.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		607FACE21AFB9204008FA782 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				42ADECD6E6A36ABF90CE8539 /* Pods_ZHHPlayer_Tests.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4B9FC029F826512526EEAD70 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				71AAAA1830B7D2D6B0573DE3 /* Pods-ZHHPlayer_Example.debug.xcconfig */,
+				BD4BC65ED2F15858053C2A6A /* Pods-ZHHPlayer_Example.release.xcconfig */,
+				82AF8322FAA2BC5A0AC93E65 /* Pods-ZHHPlayer_Tests.debug.xcconfig */,
+				7246C54218C4E1B07645608F /* Pods-ZHHPlayer_Tests.release.xcconfig */,
+			);
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		58DA04339BB6181AC4E9EAB5 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B26BD0964EBD28551B8CB777 /* Pods_ZHHPlayer_Example.framework */,
+				FCB87078BDC2945A24D40E2B /* Pods_ZHHPlayer_Tests.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		607FACC71AFB9204008FA782 = {
+			isa = PBXGroup;
+			children = (
+				607FACF51AFB993E008FA782 /* Podspec Metadata */,
+				607FACD21AFB9204008FA782 /* Example for ZHHPlayer */,
+				607FACE81AFB9204008FA782 /* Tests */,
+				607FACD11AFB9204008FA782 /* Products */,
+				4B9FC029F826512526EEAD70 /* Pods */,
+				58DA04339BB6181AC4E9EAB5 /* Frameworks */,
+			);
+			sourceTree = "<group>";
+		};
+		607FACD11AFB9204008FA782 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				607FACD01AFB9204008FA782 /* ZHHPlayer_Example.app */,
+				607FACE51AFB9204008FA782 /* ZHHPlayer_Tests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		607FACD21AFB9204008FA782 /* Example for ZHHPlayer */ = {
+			isa = PBXGroup;
+			children = (
+				607FACD51AFB9204008FA782 /* AppDelegate.swift */,
+				A20000001AFB9204008FA782 /* SceneDelegate.swift */,
+				C10000000000000000000002 /* BasicPlayerDemoViewController.swift */,
+				C10000000000000000000004 /* ListAutoPlayDemoViewController.swift */,
+				D100003B1AFB9204008FA782 /* ClickPlayListViewController.swift */,
+				A20000721AFB9204008FA782 /* Resources */,
+				A20000101AFB9204008FA782 /* Demo */,
+				607FACDC1AFB9204008FA782 /* Images.xcassets */,
+				607FACDE1AFB9204008FA782 /* LaunchScreen.xib */,
+				607FACD31AFB9204008FA782 /* Supporting Files */,
+			);
+			name = "Example for ZHHPlayer";
+			path = ZHHPlayer;
+			sourceTree = "<group>";
+		};
+		607FACD31AFB9204008FA782 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				607FACD41AFB9204008FA782 /* Info.plist */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		607FACE81AFB9204008FA782 /* Tests */ = {
+			isa = PBXGroup;
+			children = (
+				607FACEB1AFB9204008FA782 /* Tests.swift */,
+				E10000011AFB9204008FA782 /* MockPlayerEngine.swift */,
+				607FACE91AFB9204008FA782 /* Supporting Files */,
+			);
+			path = Tests;
+			sourceTree = "<group>";
+		};
+		607FACE91AFB9204008FA782 /* Supporting Files */ = {
+			isa = PBXGroup;
+			children = (
+				607FACEA1AFB9204008FA782 /* Info.plist */,
+			);
+			name = "Supporting Files";
+			sourceTree = "<group>";
+		};
+		607FACF51AFB993E008FA782 /* Podspec Metadata */ = {
+			isa = PBXGroup;
+			children = (
+				F1B1F2796F7A8141ABE6CE24 /* ZHHPlayer.podspec */,
+				1D5A03B65EADA0B479CFF906 /* README.md */,
+				5ED5A11519933143C1EFF34B /* LICENSE */,
+			);
+			name = "Podspec Metadata";
+			sourceTree = "<group>";
+		};
+		7EF7A8F430B691D100924219 /* MediaScrollView */ = {
+			isa = PBXGroup;
+			children = (
+				7EF7A8F930B833B100924219 /* LoadMorePending.swift */,
+				7EF7A8FA30B833B100924219 /* TransientState.swift */,
+				7EF7A8F730B7E2D600924219 /* SlotTray.swift */,
+				7EF7A8F230B691D100924219 /* ZHHMediaScrollView.swift */,
+				7EF7A90830B7A30100924219 /* ZHHMediaScrollView+Display.swift */,
+				7EF7A90030B7A20100924219 /* ZHHMediaScrollView+PagerState.swift */,
+				7EF7A90230B7A20100924219 /* ZHHMediaScrollView+Reuse.swift */,
+				7EF7A90630B7A20100924219 /* ZHHMediaScrollView+Scroll.swift */,
+				7EF7A90430B7A20100924219 /* ZHHMediaScrollView+Slots.swift */,
+				7EF7A8F330B691D100924219 /* ZHHMediaScrollViewCell.swift */,
+			);
+			path = MediaScrollView;
+			sourceTree = "<group>";
+		};
+		A20000101AFB9204008FA782 /* Demo */ = {
+			isa = PBXGroup;
+			children = (
+				7EF7A8F430B691D100924219 /* MediaScrollView */,
+				A20000111AFB9204008FA782 /* Model */,
+				A20000121AFB9204008FA782 /* ViewModel */,
+				A20000131AFB9204008FA782 /* View */,
+				A20000501AFB9204008FA782 /* Shared */,
+				A20000511AFB9204008FA782 /* Normal */,
+				A20000521AFB9204008FA782 /* TableView */,
+				A20000531AFB9204008FA782 /* CollectionView */,
+				A20000541AFB9204008FA782 /* Rotation */,
+				A20000551AFB9204008FA782 /* Custom */,
+				A20000561AFB9204008FA782 /* Other */,
+				A20000571AFB9204008FA782 /* ScrollView */,
+				A20000141AFB9204008FA782 /* Controller */,
+			);
+			path = Demo;
+			sourceTree = "<group>";
+		};
+		A20000111AFB9204008FA782 /* Model */ = {
+			isa = PBXGroup;
+			children = (
+				A20000601AFB9204008FA782 /* DemoTableCellLayout.swift */,
+				A20000021AFB9204008FA782 /* PlayerMediaItem.swift */,
+				A20000151AFB9204008FA782 /* DemoMediaCatalog.swift */,
+			);
+			path = Model;
+			sourceTree = "<group>";
+		};
+		A20000121AFB9204008FA782 /* ViewModel */ = {
+			isa = PBXGroup;
+			children = (
+				A20000041AFB9204008FA782 /* PlayerDemoViewModel.swift */,
+			);
+			path = ViewModel;
+			sourceTree = "<group>";
+		};
+		A20000131AFB9204008FA782 /* View */ = {
+			isa = PBXGroup;
+			children = (
+				A20000641AFB9204008FA782 /* DemoTableHeaderView.swift */,
+				A20000621AFB9204008FA782 /* DemoDouyinCell.swift */,
+				A20000901AFB9204008FA782 /* DemoMediaScrollDouyinCell.swift */,
+				A20000941AFB9204008FA782 /* ZHHIconTitleButton.swift */,
+				A20000061AFB9204008FA782 /* PlayerListCell.swift */,
+				A20000081AFB9204008FA782 /* PlayerSectionHeaderView.swift */,
+				A200001D1AFB9204008FA782 /* DemoOtherCell.swift */,
+				A200001F1AFB9204008FA782 /* PlayerCollectionCell.swift */,
+			);
+			path = View;
+			sourceTree = "<group>";
+		};
+		A20000141AFB9204008FA782 /* Controller */ = {
+			isa = PBXGroup;
+			children = (
+				A200000A1AFB9204008FA782 /* PlayerDemoViewController.swift */,
+				A200000E1AFB9204008FA782 /* ListAutoplayViewController.swift */,
+			);
+			path = Controller;
+			sourceTree = "<group>";
+		};
+		A20000501AFB9204008FA782 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				A200009A1AFB9204008FA782 /* DemoCommon.swift */,
+				E10000000000000000000002 /* DemoImageLoading.swift */,
+				D100003D1AFB9204008FA782 /* BaseListPlayerViewController.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		A20000511AFB9204008FA782 /* Normal */ = {
+			isa = PBXGroup;
+			children = (
+				A20000271AFB9204008FA782 /* TableAutoPlayViewController.swift */,
+			);
+			path = Normal;
+			sourceTree = "<group>";
+		};
+		A20000521AFB9204008FA782 /* TableView */ = {
+			isa = PBXGroup;
+			children = (
+				A20000801AFB9204008FA782 /* ListStrategyLabViewController.swift */,
+				A200002D1AFB9204008FA782 /* TableClickPlayViewController.swift */,
+				A200002F1AFB9204008FA782 /* TableLightViewController.swift */,
+				A20000311AFB9204008FA782 /* TableWeChatViewController.swift */,
+				A20000331AFB9204008FA782 /* TableMixViewController.swift */,
+				A20000351AFB9204008FA782 /* TableSmallFloatViewController.swift */,
+				A20000391AFB9204008FA782 /* TableHeaderPlayerViewController.swift */,
+			);
+			path = TableView;
+			sourceTree = "<group>";
+		};
+		A20000531AFB9204008FA782 /* CollectionView */ = {
+			isa = PBXGroup;
+			children = (
+				A20000821AFB9204008FA782 /* ShortVideoDemoViewController.swift */,
+				A20000921AFB9204008FA782 /* MediaScrollDouyinViewController.swift */,
+				A200003B1AFB9204008FA782 /* DouyinHomeGridViewController.swift */,
+				A200003F1AFB9204008FA782 /* HorizontalCollectionViewController.swift */,
+			);
+			path = CollectionView;
+			sourceTree = "<group>";
+		};
+		A20000541AFB9204008FA782 /* Rotation */ = {
+			isa = PBXGroup;
+			children = (
+				A20000841AFB9204008FA782 /* RotationLabViewController.swift */,
+				A20000451AFB9204008FA782 /* FullScreenPlayerViewController.swift */,
+			);
+			path = Rotation;
+			sourceTree = "<group>";
+		};
+		A20000551AFB9204008FA782 /* Custom */ = {
+			isa = PBXGroup;
+			children = (
+				A20000681AFB9204008FA782 /* DemoWeChatControlView.swift */,
+				A20000961AFB9204008FA782 /* DemoSeekHudView.swift */,
+				A20000981AFB9204008FA782 /* DemoDouyinProgressView.swift */,
+				A20000211AFB9204008FA782 /* DouyinControlView.swift */,
+				A20000231AFB9204008FA782 /* CustomControlView.swift */,
+				A20000471AFB9204008FA782 /* CustomControlDemoViewController.swift */,
+			);
+			path = Custom;
+			sourceTree = "<group>";
+		};
+		A20000561AFB9204008FA782 /* Other */ = {
+			isa = PBXGroup;
+			children = (
+				A20000251AFB9204008FA782 /* ADControlView.swift */,
+				A20000491AFB9204008FA782 /* ADPlayerViewController.swift */,
+			);
+			path = Other;
+			sourceTree = "<group>";
+		};
+		A20000571AFB9204008FA782 /* ScrollView */ = {
+			isa = PBXGroup;
+			children = (
+				A200002B1AFB9204008FA782 /* ScrollViewPlayerViewController.swift */,
+			);
+			path = ScrollView;
+			sourceTree = "<group>";
+		};
+		A20000721AFB9204008FA782 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A20000701AFB9204008FA782 /* data.json */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		607FACCF1AFB9204008FA782 /* ZHHPlayer_Example */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 607FACEF1AFB9204008FA782 /* Build configuration list for PBXNativeTarget "ZHHPlayer_Example" */;
+			buildPhases = (
+				984BB7295C0D2C3015540D3F /* [CP] Check Pods Manifest.lock */,
+				607FACCC1AFB9204008FA782 /* Sources */,
+				607FACCD1AFB9204008FA782 /* Frameworks */,
+				607FACCE1AFB9204008FA782 /* Resources */,
+				2B25E39542D876E7D2B6B1FC /* [CP] Embed Pods Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ZHHPlayer_Example;
+			productName = ZHHPlayer;
+			productReference = 607FACD01AFB9204008FA782 /* ZHHPlayer_Example.app */;
+			productType = "com.apple.product-type.application";
+		};
+		607FACE41AFB9204008FA782 /* ZHHPlayer_Tests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 607FACF21AFB9204008FA782 /* Build configuration list for PBXNativeTarget "ZHHPlayer_Tests" */;
+			buildPhases = (
+				AC0CB5224694CB15E3DF56EE /* [CP] Check Pods Manifest.lock */,
+				607FACE11AFB9204008FA782 /* Sources */,
+				607FACE21AFB9204008FA782 /* Frameworks */,
+				607FACE31AFB9204008FA782 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				607FACE71AFB9204008FA782 /* PBXTargetDependency */,
+			);
+			name = ZHHPlayer_Tests;
+			productName = Tests;
+			productReference = 607FACE51AFB9204008FA782 /* ZHHPlayer_Tests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		607FACC81AFB9204008FA782 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 0830;
+				LastUpgradeCheck = 2650;
+				ORGANIZATIONNAME = "桃色三岁";
+				TargetAttributes = {
+					607FACCF1AFB9204008FA782 = {
+						CreatedOnToolsVersion = 6.3.1;
+						DevelopmentTeam = 7GP7QM2K7V;
+						LastSwiftMigration = 0900;
+					};
+					607FACE41AFB9204008FA782 = {
+						CreatedOnToolsVersion = 6.3.1;
+						DevelopmentTeam = 7GP7QM2K7V;
+						LastSwiftMigration = 0900;
+						TestTargetID = 607FACCF1AFB9204008FA782;
+					};
+				};
+			};
+			buildConfigurationList = 607FACCB1AFB9204008FA782 /* Build configuration list for PBXProject "ZHHPlayer" */;
+			developmentRegion = English;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				English,
+				en,
+				Base,
+			);
+			mainGroup = 607FACC71AFB9204008FA782;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 607FACD11AFB9204008FA782 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				607FACCF1AFB9204008FA782 /* ZHHPlayer_Example */,
+				607FACE41AFB9204008FA782 /* ZHHPlayer_Tests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		607FACCE1AFB9204008FA782 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A20000711AFB9204008FA782 /* data.json in Resources */,
+				607FACE01AFB9204008FA782 /* LaunchScreen.xib in Resources */,
+				607FACDD1AFB9204008FA782 /* Images.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		607FACE31AFB9204008FA782 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXShellScriptBuildPhase section */
+		2B25E39542D876E7D2B6B1FC /* [CP] Embed Pods Frameworks */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-ZHHPlayer_Example/Pods-ZHHPlayer_Example-frameworks-${CONFIGURATION}-input-files.xcfilelist",
+			);
+			name = "[CP] Embed Pods Frameworks";
+			outputFileListPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-ZHHPlayer_Example/Pods-ZHHPlayer_Example-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-ZHHPlayer_Example/Pods-ZHHPlayer_Example-frameworks.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
+		984BB7295C0D2C3015540D3F /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-ZHHPlayer_Example-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		AC0CB5224694CB15E3DF56EE /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-ZHHPlayer_Tests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+/* End PBXShellScriptBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		607FACCC1AFB9204008FA782 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A20000011AFB9204008FA782 /* SceneDelegate.swift in Sources */,
+				607FACD61AFB9204008FA782 /* AppDelegate.swift in Sources */,
+				D10000011AFB9204008FA782 /* ZHHMediaScrollView.swift in Sources */,
+				D10000021AFB9204008FA782 /* ZHHMediaScrollViewCell.swift in Sources */,
+				D10000031AFB9204008FA782 /* SlotTray.swift in Sources */,
+				D10000041AFB9204008FA782 /* LoadMorePending.swift in Sources */,
+				D10000051AFB9204008FA782 /* TransientState.swift in Sources */,
+				D10000061AFB9204008FA782 /* ZHHMediaScrollView+PagerState.swift in Sources */,
+				D10000071AFB9204008FA782 /* ZHHMediaScrollView+Reuse.swift in Sources */,
+				D10000081AFB9204008FA782 /* ZHHMediaScrollView+Slots.swift in Sources */,
+				D10000091AFB9204008FA782 /* ZHHMediaScrollView+Scroll.swift in Sources */,
+				D100000A1AFB9204008FA782 /* ZHHMediaScrollView+Display.swift in Sources */,
+				D100000B1AFB9204008FA782 /* PlayerMediaItem.swift in Sources */,
+				D100000C1AFB9204008FA782 /* PlayerDemoViewModel.swift in Sources */,
+				D100000D1AFB9204008FA782 /* PlayerListCell.swift in Sources */,
+				D100000E1AFB9204008FA782 /* PlayerSectionHeaderView.swift in Sources */,
+				D100000F1AFB9204008FA782 /* PlayerDemoViewController.swift in Sources */,
+				D10000101AFB9204008FA782 /* ListAutoplayViewController.swift in Sources */,
+				D10000111AFB9204008FA782 /* DemoMediaCatalog.swift in Sources */,
+				D100003C1AFB9204008FA782 /* BaseListPlayerViewController.swift in Sources */,
+				D10000151AFB9204008FA782 /* DemoOtherCell.swift in Sources */,
+				D10000161AFB9204008FA782 /* PlayerCollectionCell.swift in Sources */,
+				D10000171AFB9204008FA782 /* DouyinControlView.swift in Sources */,
+				D10000181AFB9204008FA782 /* CustomControlView.swift in Sources */,
+				D10000191AFB9204008FA782 /* ADControlView.swift in Sources */,
+				D100001A1AFB9204008FA782 /* TableAutoPlayViewController.swift in Sources */,
+				D100001C1AFB9204008FA782 /* ScrollViewPlayerViewController.swift in Sources */,
+				D100001D1AFB9204008FA782 /* TableClickPlayViewController.swift in Sources */,
+				D100001E1AFB9204008FA782 /* TableLightViewController.swift in Sources */,
+				D100001F1AFB9204008FA782 /* TableWeChatViewController.swift in Sources */,
+				D10000201AFB9204008FA782 /* TableMixViewController.swift in Sources */,
+				D10000211AFB9204008FA782 /* TableSmallFloatViewController.swift in Sources */,
+				D10000221AFB9204008FA782 /* TableHeaderPlayerViewController.swift in Sources */,
+				D10000231AFB9204008FA782 /* DouyinHomeGridViewController.swift in Sources */,
+				D10000241AFB9204008FA782 /* HorizontalCollectionViewController.swift in Sources */,
+				D10000271AFB9204008FA782 /* FullScreenPlayerViewController.swift in Sources */,
+				D10000281AFB9204008FA782 /* CustomControlDemoViewController.swift in Sources */,
+				D10000291AFB9204008FA782 /* ADPlayerViewController.swift in Sources */,
+				D100002B1AFB9204008FA782 /* DemoTableCellLayout.swift in Sources */,
+				D100002C1AFB9204008FA782 /* DemoDouyinCell.swift in Sources */,
+				D100002D1AFB9204008FA782 /* DemoTableHeaderView.swift in Sources */,
+				D100002F1AFB9204008FA782 /* DemoWeChatControlView.swift in Sources */,
+				D10000301AFB9204008FA782 /* ListStrategyLabViewController.swift in Sources */,
+				D10000311AFB9204008FA782 /* ShortVideoDemoViewController.swift in Sources */,
+				D10000321AFB9204008FA782 /* RotationLabViewController.swift in Sources */,
+				D10000331AFB9204008FA782 /* DemoMediaScrollDouyinCell.swift in Sources */,
+				D10000341AFB9204008FA782 /* MediaScrollDouyinViewController.swift in Sources */,
+				D10000351AFB9204008FA782 /* ZHHIconTitleButton.swift in Sources */,
+				D10000361AFB9204008FA782 /* DemoSeekHudView.swift in Sources */,
+				D10000371AFB9204008FA782 /* DemoDouyinProgressView.swift in Sources */,
+				D10000381AFB9204008FA782 /* DemoCommon.swift in Sources */,
+				E10000000000000000000001 /* DemoImageLoading.swift in Sources */,
+				C10000000000000000000001 /* BasicPlayerDemoViewController.swift in Sources */,
+				C10000000000000000000003 /* ListAutoPlayDemoViewController.swift in Sources */,
+				D100003A1AFB9204008FA782 /* ClickPlayListViewController.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		607FACE11AFB9204008FA782 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				607FACEC1AFB9204008FA782 /* Tests.swift in Sources */,
+				E10000021AFB9204008FA782 /* MockPlayerEngine.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		607FACE71AFB9204008FA782 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 607FACCF1AFB9204008FA782 /* ZHHPlayer_Example */;
+			targetProxy = 607FACE61AFB9204008FA782 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin PBXVariantGroup section */
+		607FACDE1AFB9204008FA782 /* LaunchScreen.xib */ = {
+			isa = PBXVariantGroup;
+			children = (
+				607FACDF1AFB9204008FA782 /* Base */,
+			);
+			name = LaunchScreen.xib;
+			sourceTree = "<group>";
+		};
+/* End PBXVariantGroup section */
+
+/* Begin XCBuildConfiguration section */
+		607FACED1AFB9204008FA782 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 7GP7QM2K7V;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_SYMBOLS_PRIVATE_EXTERN = NO;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		607FACEE1AFB9204008FA782 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++0x";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				"CODE_SIGN_IDENTITY[sdk=iphoneos*]" = "iPhone Developer";
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = 7GP7QM2K7V;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu99;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		607FACF01AFB9204008FA782 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 71AAAA1830B7D2D6B0573DE3 /* Pods-ZHHPlayer_Example.debug.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = ZHHPlayer/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MODULE_NAME = ExampleApp;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		607FACF11AFB9204008FA782 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = BD4BC65ED2F15858053C2A6A /* Pods-ZHHPlayer_Example.release.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ENABLE_USER_SCRIPT_SANDBOXING = NO;
+				INFOPLIST_FILE = ZHHPlayer/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MODULE_NAME = ExampleApp;
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.demo.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		607FACF31AFB9204008FA782 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 82AF8322FAA2BC5A0AC93E65 /* Pods-ZHHPlayer_Tests.debug.xcconfig */;
+			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(PLATFORM_DIR)/Developer/Library/Frameworks",
+					"$(inherited)",
+				);
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				INFOPLIST_FILE = Tests/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ZHHPlayer_Example.app/ZHHPlayer_Example";
+			};
+			name = Debug;
+		};
+		607FACF41AFB9204008FA782 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = 7246C54218C4E1B07645608F /* Pods-ZHHPlayer_Tests.release.xcconfig */;
+			buildSettings = {
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(PLATFORM_DIR)/Developer/Library/Frameworks",
+					"$(inherited)",
+				);
+				INFOPLIST_FILE = Tests/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = "org.cocoapods.$(PRODUCT_NAME:rfc1034identifier)";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_SWIFT3_OBJC_INFERENCE = Default;
+				SWIFT_VERSION = 5.0;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ZHHPlayer_Example.app/ZHHPlayer_Example";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		607FACCB1AFB9204008FA782 /* Build configuration list for PBXProject "ZHHPlayer" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				607FACED1AFB9204008FA782 /* Debug */,
+				607FACEE1AFB9204008FA782 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		607FACEF1AFB9204008FA782 /* Build configuration list for PBXNativeTarget "ZHHPlayer_Example" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				607FACF01AFB9204008FA782 /* Debug */,
+				607FACF11AFB9204008FA782 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		607FACF21AFB9204008FA782 /* Build configuration list for PBXNativeTarget "ZHHPlayer_Tests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				607FACF31AFB9204008FA782 /* Debug */,
+				607FACF41AFB9204008FA782 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 607FACC81AFB9204008FA782 /* Project object */;
+}
