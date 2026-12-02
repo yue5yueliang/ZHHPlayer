@@ -22,8 +22,7 @@ ZHHPlayer 以 PlayerSession 为播放状态的唯一真相来源。
     'ZHHPlayer' => ['ZHHPlayer/Assets/**/*', 'ZHHPlayer/PrivacyInfo.xcprivacy']
   }
 
-  # 默认 Source subspec：Development Pods 里单独一组源码树。
-  # 旧实现保留在 ZHHPlayer/Legacy，不纳入编译；ijkplayer 依赖 IJKMediaFramework，暂不纳入。
+  # 默认 Source subspec；IJK 等可选引擎暂不纳入。
   s.default_subspec = 'Source'
 
   s.subspec 'Source' do |ss|
@@ -31,3 +30,4 @@ ZHHPlayer 以 PlayerSession 为播放状态的唯一真相来源。
     ss.frameworks = 'UIKit', 'MediaPlayer', 'AVFoundation', 'AVKit', 'Network'
   end
 end
+

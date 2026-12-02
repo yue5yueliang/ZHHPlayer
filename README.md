@@ -6,6 +6,32 @@
 - **UI**：控制栏不属于播放内核；业务方可订阅 `PlayerEvent` 构建长视频或短视频交互
 - **选型**：何时用 AV / IJK / 其它引擎，以及格式对照 → [Docs/EngineSelection.md](Docs/EngineSelection.md)
 
+## 安装
+
+当前版本：`1.0.0-alpha.1`（预发布，API 仍可能调整）。
+
+### CocoaPods
+
+```ruby
+pod 'ZHHPlayer', '1.0.0-alpha.1'
+```
+
+### Swift Package Manager
+
+Xcode → File → Add Package Dependencies，填入：
+
+`https://github.com/yue5yueliang/ZHHPlayer.git`
+
+选版本 `1.0.0-alpha.1`（预发布请用 Exact Version；`Up to Next Major` 默认不会吃 alpha）。
+
+或在 `Package.swift`：
+
+```swift
+.package(url: "https://github.com/yue5yueliang/ZHHPlayer.git", exact: "1.0.0-alpha.1")
+```
+
+## 快速开始
+
 ```swift
 let session = PlayerSession(engine: AVPlayerManager())
 let host = PlayerHost(session: session)
