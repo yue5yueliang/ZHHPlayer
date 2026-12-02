@@ -86,10 +86,14 @@ final class ClickPlayListViewController: UIViewController, UITableViewDataSource
             self?.controlView.updateLockedScreen(locked)
         }
 
-        // 播完停止当前 cell（对齐旧 playerDidToEnd → stopCurrentPlayingCell）
+        // 状态变化时同步 Cell 播放按钮；播完停当前 cell
         cancelSessionObservation = session.observe { [weak self] event in
-            guard let self, case let .stateChanged(state) = event, case .ended = state else { return }
-            self.listPlayback.stop()
+            guard let self, case let .stateChanged(state) = event else { return }
+            self.syncCellPlayButtons()
+            if case .ended = state {
+                self.listPlayback.stop()
+                self.syncCellPlayButtons()
+            }
         }
     }
 
@@ -110,6 +114,7 @@ final class ClickPlayListViewController: UIViewController, UITableViewDataSource
         cell.layout = layouts[indexPath.row]
         cell.setNormalMode()
         cell.onPlayTapped = { [weak self] in self?.handlePlayTapped(at: indexPath) }
+        cell.updatePlaying(listPlayback.playingIndexPath == indexPath && session.state.isActivelyPlaying)
         return cell
     }
 
@@ -185,5 +190,16 @@ final class ClickPlayListViewController: UIViewController, UITableViewDataSource
         DemoImageLoading.setImage(controlView.coverImageView, urlString: data.thumbnailURL)
         listPlayback.play(at: indexPath)
         session.play()
+        syncCellPlayButtons()
+    }
+
+    /// Host 把 videoView 沉底，需隐藏当前行 Cell 自带的中心播放按钮。
+    private func syncCellPlayButtons() {
+        let playing = listPlayback.playingIndexPath
+        for cell in tableView.visibleCells {
+            guard let listCell = cell as? PlayerListCell,
+                  let indexPath = tableView.indexPath(for: listCell) else { continue }
+            listCell.updatePlaying(playing == indexPath && session.state.isActivelyPlaying)
+        }
     }
 }

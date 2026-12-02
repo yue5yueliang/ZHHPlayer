@@ -11,7 +11,7 @@ import ZHHPlayer
 
 /// 集合视图视频 Cell，移植自 ZFCollectionViewCell。
 ///
-/// 职责：整格封面（tag=100，即播放器容器）+ 居中播放按钮；封面使用 data.json 中的真实缩略图。
+/// 职责：整格封面（tag=100，即播放器容器）+ 居中播放按钮；封面使用 demo_feed 缩略图。
 /// 用法：`cell.data = item`；`playBlock` 回调点击播放按钮；个人主页网格可隐藏播放按钮。
 final class PlayerCollectionCell: UICollectionViewCell {
 
@@ -57,11 +57,21 @@ final class PlayerCollectionCell: UICollectionViewCell {
         fatalError("init(coder:) has not been implemented")
     }
 
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        updatePlaying(false)
+    }
+
     override func layoutSubviews() {
         super.layoutSubviews()
         coverImageView.frame = contentView.bounds
         playButton.frame = CGRect(x: 0, y: 0, width: 44, height: 44)
         playButton.center = CGPoint(x: coverImageView.bounds.midX, y: coverImageView.bounds.midY)
+    }
+
+    /// 当前格是否正在播：需隐藏自带播放按钮，避免盖在 videoView 上。
+    func updatePlaying(_ isPlaying: Bool) {
+        playButton.isHidden = isPlaying
     }
 
     /// 响应播放按钮

@@ -1,0 +1,125 @@
+{
+  "list": [
+    {
+      "id": "mac-bruce",
+      "title": "Mac · Bruce",
+      "author": "Apple",
+      "avatar": "https://i.pravatar.cc/150?u=zhh-mac-bruce",
+      "cover": "https://picsum.photos/seed/zhh-mac-bruce/1280/720",
+      "url": "https://www.apple.com.cn/105/media/cn/mac/family/2018/46c4b917_abfd_45a3_9b51_4e3054191797/films/bruce/mac-bruce-tpl-cn-2018_1280x720h.mp4",
+      "duration": 30,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "mac-peter",
+      "title": "Mac · Peter",
+      "author": "Apple",
+      "avatar": "https://i.pravatar.cc/150?u=zhh-mac-peter",
+      "cover": "https://picsum.photos/seed/zhh-mac-peter/1280/720",
+      "url": "https://www.apple.com/105/media/us/mac/family/2018/46c4b917_abfd_45a3_9b51_4e3054191797/films/peter/mac-peter-tpl-cc-us-2018_1280x720h.mp4",
+      "duration": 30,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "mac-grimes",
+      "title": "Mac · Grimes",
+      "author": "Apple",
+      "avatar": "https://i.pravatar.cc/150?u=zhh-mac-grimes",
+      "cover": "https://picsum.photos/seed/zhh-mac-grimes/1280/720",
+      "url": "https://www.apple.com/105/media/us/mac/family/2018/46c4b917_abfd_45a3_9b51_4e3054191797/films/grimes/mac-grimes-tpl-cc-us-2018_1280x720h.mp4",
+      "duration": 30,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "sintel",
+      "title": "Sintel Trailer",
+      "author": "Blender Foundation",
+      "avatar": "https://i.pravatar.cc/150?u=zhh-sintel",
+      "cover": "https://picsum.photos/seed/zhh-sintel/1280/720",
+      "url": "https://media.w3.org/2010/05/sintel/trailer.mp4",
+      "duration": 52,
+      "width": 1280,
+      "height": 544
+    },
+    {
+      "id": "oceans",
+      "title": "Oceans",
+      "author": "VideoJS",
+      "avatar": "https://i.pravatar.cc/150?u=zhh-oceans",
+      "cover": "https://picsum.photos/seed/zhh-oceans/1280/720",
+      "url": "https://vjs.zencdn.net/v/oceans.mp4",
+      "duration": 46,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "bbb",
+      "title": "Big Buck Bunny",
+      "author": "W3Schools",
+      "avatar": "https://i.pravatar.cc/150?u=zhh-bbb",
+      "cover": "https://picsum.photos/seed/zhh-bbb/1280/720",
+      "url": "https://www.w3schools.com/html/mov_bbb.mp4",
+      "duration": 10,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "mi-mall",
+      "title": "Mi Mall Clip",
+      "author": "Xiaomi",
+      "avatar": "https://i.pravatar.cc/150?u=zhh-mi",
+      "cover": "https://picsum.photos/seed/zhh-mi/1280/720",
+      "url": "https://cdn.cnbj1.fds.api.mi-img.com/mi-mall/7194236f31b2e1e3da0fe06cfed4ba2b.mp4",
+      "duration": 30,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "baidu-ad",
+      "title": "Short Ad Clip",
+      "author": "Baidu CDN",
+      "avatar": "https://i.pravatar.cc/150?u=zhh-baidu",
+      "cover": "https://picsum.photos/seed/zhh-baidu/1280/720",
+      "url": "https://fcvideo.cdn.bcebos.com/smart/f103c4fc97d2b2e63b15d2d5999d6477.mp4",
+      "duration": 15,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "vod-300hu",
+      "title": "VOD Sample",
+      "author": "Demo CDN",
+      "avatar": "https://i.pravatar.cc/150?u=zhh-300hu",
+      "cover": "https://picsum.photos/seed/zhh-300hu/1280/720",
+      "url": "https://vod.300hu.com/vod/24/541486b3291adb73751785c4c5c6157f/1166_4722457370_3_06a3d85f2.mp4?source=1&h265=1147_4722457370_2_44db40829.mp4",
+      "duration": 60,
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "bipbop-hls",
+      "title": "Apple HLS BipBop",
+      "author": "Apple",
+      "avatar": "https://i.pravatar.cc/150?u=zhh-hls",
+      "cover": "https://picsum.photos/seed/zhh-hls/1280/720",
+      "url": "https://devstreaming-cdn.apple.com/videos/streaming/examples/img_bipbop_adv_example_fmp4/master.m3u8",
+      "duration": 0,
+      "width": 1280,
+      "height": 720
+    },
+    {
+      "id": "portrait-demo",
+      "title": "Portrait Layout Demo",
+      "author": "ZHHPlayer Demo",
+      "avatar": "https://i.pravatar.cc/150?u=zhh-portrait",
+      "cover": "https://picsum.photos/seed/zhh-portrait/720/1280",
+      "url": "https://www.apple.com.cn/105/media/cn/mac/family/2018/46c4b917_abfd_45a3_9b51_4e3054191797/films/bruce/mac-bruce-tpl-cn-2018_1280x720h.mp4",
+      "duration": 30,
+      "width": 720,
+      "height": 1280
+    }
+  ]
+}

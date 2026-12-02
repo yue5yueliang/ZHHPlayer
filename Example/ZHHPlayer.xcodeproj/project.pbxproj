@@ -15,7 +15,7 @@
 		607FACEC1AFB9204008FA782 /* Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACEB1AFB9204008FA782 /* Tests.swift */; };
 		E10000021AFB9204008FA782 /* MockPlayerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000011AFB9204008FA782 /* MockPlayerEngine.swift */; };
 		A20000011AFB9204008FA782 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000001AFB9204008FA782 /* SceneDelegate.swift */; };
-		A20000711AFB9204008FA782 /* data.json in Resources */ = {isa = PBXBuildFile; fileRef = A20000701AFB9204008FA782 /* data.json */; };
+		A20000711AFB9204008FA782 /* demo_feed.json in Resources */ = {isa = PBXBuildFile; fileRef = A20000701AFB9204008FA782 /* demo_feed.json */; };
 		C10000000000000000000001 /* BasicPlayerDemoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000002 /* BasicPlayerDemoViewController.swift */; };
 		C10000000000000000000003 /* ListAutoPlayDemoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000004 /* ListAutoPlayDemoViewController.swift */; };
 		D10000011AFB9204008FA782 /* ZHHMediaScrollView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EF7A8F230B691D100924219 /* ZHHMediaScrollView.swift */; };
@@ -136,7 +136,7 @@
 		A20000621AFB9204008FA782 /* DemoDouyinCell.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoDouyinCell.swift; sourceTree = "<group>"; };
 		A20000641AFB9204008FA782 /* DemoTableHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoTableHeaderView.swift; sourceTree = "<group>"; };
 		A20000681AFB9204008FA782 /* DemoWeChatControlView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoWeChatControlView.swift; sourceTree = "<group>"; };
-		A20000701AFB9204008FA782 /* data.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = data.json; sourceTree = "<group>"; };
+		A20000701AFB9204008FA782 /* demo_feed.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = demo_feed.json; sourceTree = "<group>"; };
 		A20000801AFB9204008FA782 /* ListStrategyLabViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListStrategyLabViewController.swift; sourceTree = "<group>"; };
 		A20000821AFB9204008FA782 /* ShortVideoDemoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortVideoDemoViewController.swift; sourceTree = "<group>"; };
 		A20000841AFB9204008FA782 /* RotationLabViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RotationLabViewController.swift; sourceTree = "<group>"; };
@@ -436,7 +436,7 @@
 		A20000721AFB9204008FA782 /* Resources */ = {
 			isa = PBXGroup;
 			children = (
-				A20000701AFB9204008FA782 /* data.json */,
+				A20000701AFB9204008FA782 /* demo_feed.json */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -531,7 +531,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A20000711AFB9204008FA782 /* data.json in Resources */,
+				A20000711AFB9204008FA782 /* demo_feed.json in Resources */,
 				607FACE01AFB9204008FA782 /* LaunchScreen.xib in Resources */,
 				607FACDD1AFB9204008FA782 /* Images.xcassets in Resources */,
 			);

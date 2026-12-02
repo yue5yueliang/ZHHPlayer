@@ -100,6 +100,17 @@ final class PlayerListCell: UITableViewCell {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+
+    override func prepareForReuse() {
+        super.prepareForReuse()
+        // 复用时恢复中心播放按钮，避免上一行「正在播」状态串到新行。
+        updatePlaying(false)
+    }
+
+    /// 当前行是否正在播：`videoView` 沉底时，需隐藏 Cell 自带的中心播放按钮，否则会盖在画面上。
+    func updatePlaying(_ isPlaying: Bool) {
+        playButton.isHidden = isPlaying
+    }
 }
 
 // MARK: - 搭建

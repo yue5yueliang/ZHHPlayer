@@ -12,7 +12,7 @@ import SnapKit
 
 /// UITableView 列表播放器基类，对齐 ZF 各 TableView 控制器共有的脚手架。
 ///
-/// 职责：加载 data.json 布局、创建列表播放器与控制层、转发滚动事件、提供「播放某行 + 设置标题封面」
+/// 职责：加载 demo_feed 布局、创建列表播放器与控制层、转发滚动事件、提供「播放某行 + 设置标题封面」
 /// 与「推入共享播放器详情页」两个通用动作；各 Demo 子类只覆盖自己差异化的配置与回调。
 /// 用法：子类重写 `loadData()`（数据来源）、`configurePlayer()`（阈值 / 回调）、`configureCell(_:at:)`（cell 样式）。
 class BaseTablePlayerViewController: DemoDetailViewController {

@@ -137,10 +137,13 @@ private extension HorizontalCollectionViewController {
             self?.controlView.updateLockedScreen(locked)
         }
 
-        // 播完重播
+        // 状态变化同步播放按钮；播完重播
         cancelObservation = session.observe { [weak self] event in
-            guard let self, case let .stateChanged(state) = event, case .ended = state else { return }
-            self.session.replay()
+            guard let self, case let .stateChanged(state) = event else { return }
+            self.syncCellPlayButtons()
+            if case .ended = state {
+                self.session.replay()
+            }
         }
     }
 
@@ -151,6 +154,17 @@ private extension HorizontalCollectionViewController {
         DemoImageLoading.setImage(controlView.coverImageView, urlString: items[indexPath.item].thumbnailURL)
         listPlayback.play(at: indexPath)
         session.play()
+        syncCellPlayButtons()
+    }
+
+    /// Host 把 videoView 沉底，需隐藏当前格自带播放按钮。
+    func syncCellPlayButtons() {
+        let playing = listPlayback.playingIndexPath
+        for cell in collectionView.visibleCells {
+            guard let videoCell = cell as? PlayerCollectionCell,
+                  let indexPath = collectionView.indexPath(for: videoCell) else { continue }
+            videoCell.updatePlaying(playing == indexPath && session.state.isActivelyPlaying)
+        }
     }
 }
 
@@ -181,6 +195,7 @@ extension HorizontalCollectionViewController: UICollectionViewDataSource, UIColl
         let cell = collectionView.dequeueReusableCell(withReuseIdentifier: PlayerCollectionCell.reuseIdentifier, for: indexPath) as! PlayerCollectionCell
         cell.data = items[indexPath.item]
         cell.playBlock = { [weak self] _ in self?.playTheVideoAtIndexPath(indexPath) }
+        cell.updatePlaying(listPlayback.playingIndexPath == indexPath && session.state.isActivelyPlaying)
         return cell
     }
 

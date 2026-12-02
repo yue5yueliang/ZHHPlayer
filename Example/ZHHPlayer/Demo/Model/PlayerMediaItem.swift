@@ -55,9 +55,9 @@ struct PlayerDemoSection {
     let items: [PlayerDemoItem]
 }
 
-/// 列表 / 集合媒资，字段对齐 ZFTableData（data.json 中的 list 条目）
+/// 列表 / 集合媒资，对应 `demo_feed.json` 精简字段。
 struct PlayerMediaItem {
-    /// 昵称
+    /// 作者昵称
     let nickName: String
     /// 头像地址
     let headURL: String
@@ -75,18 +75,21 @@ struct PlayerMediaItem {
     let thumbnailWidth: CGFloat
     /// 封面高
     let thumbnailHeight: CGFloat
+    /// 时长（秒）；未知为 0
+    let duration: TimeInterval
 
     /// 手写条目（兜底数据与示例用）
     init(
-        nickName: String = "紫枫",
+        nickName: String = "Demo",
         headURL: String = "",
         title: String,
         videoURL: String,
         thumbnailURL: String = "",
-        videoWidth: CGFloat = 640,
-        videoHeight: CGFloat = 360,
-        thumbnailWidth: CGFloat = 640,
-        thumbnailHeight: CGFloat = 360
+        videoWidth: CGFloat = 1280,
+        videoHeight: CGFloat = 720,
+        thumbnailWidth: CGFloat = 1280,
+        thumbnailHeight: CGFloat = 720,
+        duration: TimeInterval = 0
     ) {
         self.nickName = nickName
         self.headURL = headURL
@@ -97,22 +100,30 @@ struct PlayerMediaItem {
         self.videoHeight = videoHeight
         self.thumbnailWidth = thumbnailWidth
         self.thumbnailHeight = thumbnailHeight
+        self.duration = duration
     }
 
-    /// 从 data.json 的单条字典解析；字段可能是字符串也可能是数字，缺失按 0 / 空处理
+    /// 从 `demo_feed.json` 单条字典解析。
     init(dictionary: [String: Any]) {
-        nickName = Self.string(dictionary["nick_name"])
-        headURL = Self.string(dictionary["head"])
+        nickName = Self.string(dictionary["author"], fallbackKeys: ["nick_name"], in: dictionary)
+        headURL = Self.string(dictionary["avatar"], fallbackKeys: ["head"], in: dictionary)
         title = Self.string(dictionary["title"])
-        videoURL = Self.string(dictionary["video_url"])
-        thumbnailURL = Self.string(dictionary["thumbnail_url"])
-        videoWidth = Self.number(dictionary["video_width"])
-        videoHeight = Self.number(dictionary["video_height"])
-        thumbnailWidth = Self.number(dictionary["thumbnail_width"])
-        thumbnailHeight = Self.number(dictionary["thumbnail_height"])
+        videoURL = Self.string(dictionary["url"], fallbackKeys: ["video_url"], in: dictionary)
+        thumbnailURL = Self.string(dictionary["cover"], fallbackKeys: ["thumbnail_url"], in: dictionary)
+
+        let width = Self.number(dictionary["width"], fallbackKeys: ["video_width"], in: dictionary)
+        let height = Self.number(dictionary["height"], fallbackKeys: ["video_height"], in: dictionary)
+        videoWidth = width > 0 ? width : 1280
+        videoHeight = height > 0 ? height : 720
+
+        let coverWidth = Self.number(dictionary["cover_width"], fallbackKeys: ["thumbnail_width"], in: dictionary)
+        let coverHeight = Self.number(dictionary["cover_height"], fallbackKeys: ["thumbnail_height"], in: dictionary)
+        thumbnailWidth = coverWidth > 0 ? coverWidth : videoWidth
+        thumbnailHeight = coverHeight > 0 ? coverHeight : videoHeight
+        duration = TimeInterval(Self.number(dictionary["duration"]))
     }
 
-    /// 播放地址；字符串含非法字符时先做百分号转义，仍失败则回退为默认地址
+    /// 播放地址；非法字符串时回退默认片源。
     var url: URL {
         if let url = URL(string: videoURL) { return url }
         if let escaped = videoURL.addingPercentEncoding(withAllowedCharacters: .urlQueryAllowed), let url = URL(string: escaped) {
@@ -121,33 +132,45 @@ struct PlayerMediaItem {
         return DemoMediaCatalog.defaultURL
     }
 
-    /// 是否竖屏视频（ZF：video_width < video_height）
+    /// 是否按竖屏比例布局（width < height）。
     var isVerticalVideo: Bool { videoWidth < videoHeight }
 
-    /// 视频尺寸；缺失时回退 16:9
+    /// 视频尺寸；缺失时回退 16:9。
     var videoSize: CGSize {
-        guard videoWidth > 0, videoHeight > 0 else { return CGSize(width: 640, height: 360) }
+        guard videoWidth > 0, videoHeight > 0 else { return CGSize(width: 1280, height: 720) }
         return CGSize(width: videoWidth, height: videoHeight)
     }
 
-    /// 按给定宽度计算列表中的视频高度
+    /// 按给定宽度计算列表中的视频高度。
     func videoHeight(forWidth width: CGFloat) -> CGFloat {
         let size = videoSize
         if isVerticalVideo { return width * 0.6 * size.height / size.width }
         return width * size.height / size.width
     }
 
-    /// 解析字符串或数字为字符串
-    private static func string(_ value: Any?) -> String {
-        if let text = value as? String { return text }
+    /// 解析字符串；可附带旧字段名兜底。
+    private static func string(_ value: Any?, fallbackKeys: [String] = [], in dictionary: [String: Any]? = nil) -> String {
+        if let text = value as? String, !text.isEmpty { return text }
         if let number = value as? NSNumber { return number.stringValue }
+        if let dictionary {
+            for key in fallbackKeys {
+                let fallback = string(dictionary[key])
+                if !fallback.isEmpty { return fallback }
+            }
+        }
         return ""
     }
 
-    /// 解析字符串或数字为 CGFloat
-    private static func number(_ value: Any?) -> CGFloat {
+    /// 解析数字；可附带旧字段名兜底。
+    private static func number(_ value: Any?, fallbackKeys: [String] = [], in dictionary: [String: Any]? = nil) -> CGFloat {
         if let number = value as? NSNumber { return CGFloat(number.doubleValue) }
         if let text = value as? String, let double = Double(text) { return CGFloat(double) }
+        if let dictionary {
+            for key in fallbackKeys {
+                let fallback = number(dictionary[key])
+                if fallback > 0 { return fallback }
+            }
+        }
         return 0
     }
 }

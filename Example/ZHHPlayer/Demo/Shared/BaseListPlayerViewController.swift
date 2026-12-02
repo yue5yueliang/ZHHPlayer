@@ -5,7 +5,7 @@
 //  Created by 桃色三岁 on 12/02/2026.
 //  Copyright (c) 2026 桃色三岁. All rights reserved.
 //
-//  列表播放脚手架：保留 PlayerListCell / data.json 布局；播放链路用 Session + ListPlaybackManager。
+//  列表播放脚手架：保留 PlayerListCell / demo_feed 布局；播放链路用 Session + ListPlaybackManager。
 //
 
 import UIKit
@@ -81,8 +81,11 @@ class BaseListPlayerViewController: UIViewController, UITableViewDataSource, UIT
         setupPlayerChrome()
         configureListPlayback()
         cancelSessionObservation = session.observe { [weak self] event in
-            guard let self, case let .stateChanged(state) = event, case .ended = state else { return }
-            self.playerDidToEnd()
+            guard let self, case let .stateChanged(state) = event else { return }
+            self.syncCellPlayButtons()
+            if case .ended = state {
+                self.playerDidToEnd()
+            }
         }
     }
 
@@ -137,8 +140,23 @@ class BaseListPlayerViewController: UIViewController, UITableViewDataSource, UIT
         }
         if usesNormalCellStyle { cell.setNormalMode() }
         cell.onPlayTapped = { [weak self] in self?.handlePlayTapped(at: indexPath) }
+        cell.updatePlaying(isPlayingCell(at: indexPath))
         configureCell(cell, at: indexPath)
         return cell
+    }
+
+    /// 当前行是否为正在播放的挂载行。
+    func isPlayingCell(at indexPath: IndexPath) -> Bool {
+        listPlayback.playingIndexPath == indexPath && session.state.isActivelyPlaying
+    }
+
+    /// 同步可见 Cell 中心播放按钮显隐（Host 把 videoView 沉底，按钮需手动藏）。
+    func syncCellPlayButtons() {
+        for cell in tableView.visibleCells {
+            guard let listCell = cell as? PlayerListCell,
+                  let indexPath = tableView.indexPath(for: listCell) else { continue }
+            listCell.updatePlaying(isPlayingCell(at: indexPath))
+        }
     }
 
     /// 行高
@@ -246,5 +264,6 @@ private extension BaseListPlayerViewController {
         DemoImageLoading.setImage(controlView.coverImageView, urlString: data.thumbnailURL)
         listPlayback.play(at: indexPath)
         session.play()
+        syncCellPlayButtons()
     }
 }
