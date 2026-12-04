@@ -2,7 +2,7 @@
 //  PictureInPictureManager.swift
 //  ZHHPlayer
 //
-//  Created by 桃色三岁 on 11/30/2026.
+//  Created by 桃色三岁 on 2026/11/30.
 //  Copyright (c) 2026 桃色三岁. All rights reserved.
 //
 //  系统画中画管理器（AVPictureInPicture）；与应用内 SmallFloatWindowManager 职责不同。

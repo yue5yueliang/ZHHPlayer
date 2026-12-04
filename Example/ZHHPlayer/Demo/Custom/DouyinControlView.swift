@@ -2,7 +2,7 @@
 //  DouyinControlView.swift
 //  ZHHPlayer_Example
 //
-//  Created by 桃色三岁 on 11/30/2026.
+//  Created by 桃色三岁 on 2026/11/30.
 //  Copyright (c) 2026 桃色三岁. All rights reserved.
 //
 //  短视频业务控制层：UI（细进度 / 加载 / SeekHud / 暂停图标）全在 Demo；播放状态来自 PlayerSession。

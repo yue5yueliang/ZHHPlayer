@@ -2,7 +2,7 @@
 //  ADPlayerViewController.swift
 //  ZHHPlayer_Example
 //
-//  Created by 桃色三岁 on 11/30/2026.
+//  Created by 桃色三岁 on 2026/11/30.
 //  Copyright (c) 2026 桃色三岁. All rights reserved.
 //
 //  前贴广告 Demo：UI 对齐旧版；播放链路为（单 Host 顺序加载广告 → 正片）。

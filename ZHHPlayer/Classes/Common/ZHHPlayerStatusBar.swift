@@ -248,7 +248,8 @@ private extension ZHHPlayerStatusBar {
         center.addObserver(self, selector: #selector(batteryLevelDidChangeNotification(_:)), name: UIDevice.batteryLevelDidChangeNotification, object: nil)
         center.addObserver(self, selector: #selector(batteryStateDidChangeNotification(_:)), name: UIDevice.batteryStateDidChangeNotification, object: nil)
         center.addObserver(self, selector: #selector(localeDidChangeNotification(_:)), name: NSLocale.currentLocaleDidChangeNotification, object: nil)
-        center.addObserver(self, selector: #selector(networkDidChangeNotification(_:)), name: ZHHReachabilityManager.didChangeNotification, object: nil)
+        ZHHNetworkPathMonitor.setup()
+        center.addObserver(self, selector: #selector(networkDidChangeNotification(_:)), name: .ZHHNetworkTypeDidChangedNotification, object: nil)
     }
 
     /// 把 contentInsets 写到主 Stack 边距约束上。
@@ -356,14 +357,14 @@ private extension ZHHPlayerStatusBar {
 
     /// 当前网络类型文字
     func networkStatus() -> String {
-        switch ZHHReachabilityManager.shared.networkReachabilityStatus {
-        case .reachableViaWiFi: return "Wi-Fi"
-        case .notReachable: return "无网络"
-        case .reachableVia2G: return "2G"
-        case .reachableVia3G: return "3G"
-        case .reachableVia4G: return "4G"
-        case .reachableVia5G: return "5G"
-        default: return "未知"
+        switch ZHHNetworkPathMonitor.currentNetworkType() {
+        case .wifi, .wiredEthernet, .loopback: return "Wi-Fi"
+        case .offline: return "无网络"
+        case .cellular2G: return "2G"
+        case .cellular3G: return "3G"
+        case .cellular4G, .cellular: return "4G"
+        case .cellular5G: return "5G"
+        case .unknown: return "未知"
         }
     }
 }

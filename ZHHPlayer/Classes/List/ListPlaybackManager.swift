@@ -18,6 +18,18 @@ public protocol ListPlaybackDataSource: AnyObject {
     func listPlaybackManager(_ manager: ListPlaybackManager, containerAt indexPath: IndexPath) -> UIView?
 }
 
+/// 为列表预加载提供业务 id 与「当前之后」的窗口条目。
+public protocol ListPlaybackPreloadDataSource: AnyObject {
+    /// 指定行的预加载主键（如 vid）；无则该行不走 promote。
+    func listPlaybackManager(_ manager: ListPlaybackManager, preloadIdAt indexPath: IndexPath) -> String?
+    /// 返回 `indexPath` **之后**最多 `limit` 条预加载候选（不含当前行）。
+    func listPlaybackManager(
+        _ manager: ListPlaybackManager,
+        preloadItemsAfter indexPath: IndexPath,
+        limit: Int
+    ) -> [PlayerPreloadItem]
+}
+
 /// 决定多个可见 cell 中哪一个应当播放，可替换以实现短视频或广告等策略。
 public protocol ListPlaybackCandidatePolicy {
     /// 在可见容器中选出应播放的 indexPath。
@@ -46,20 +58,24 @@ public struct MostVisibleCandidatePolicy: ListPlaybackCandidatePolicy {
 
 /// 列表自动播放管理器。
 ///
-/// 职责：在滚动列表中切换播放 cell，可选滑出后进小窗；不劫持 `UIScrollViewDelegate`。
+/// 职责：在滚动列表中切换播放 cell，可选滑出后进小窗；可挂 `PlayerPreloadPool` 做后续预载。
 /// 用法：宿主在 `scrollViewDidScroll` / 滚动结束回调中显式转发；注入 `dataSource` 提供媒体与容器。
 @MainActor
 public final class ListPlaybackManager {
     // MARK: - 依赖与状态
 
-    /// 共享播放会话。
-    public let session: PlayerSession
-    /// `videoView` 归属管理。
-    public let host: PlayerHost
+    /// 当前正式播放会话；预加载 `promote` 后会换绑。
+    public private(set) var session: PlayerSession
+    /// `videoView` 归属管理；随 promote 换 Session。
+    public private(set) var host: PlayerHost
     /// 监听的滚动视图。
     public weak var scrollView: UIScrollView?
     /// 媒体与容器数据源。
     public weak var dataSource: ListPlaybackDataSource?
+    /// 预加载数据源（id + 后续窗口）；与 `preloadPool` 同时设置才生效。
+    public weak var preloadDataSource: ListPlaybackPreloadDataSource?
+    /// 跟焦预加载池；竖滑 / 列表后续页预载。
+    public var preloadPool: PlayerPreloadPool?
     /// 候选 cell 选择策略。
     public var candidatePolicy: ListPlaybackCandidatePolicy
     /// 当前正在播放的 indexPath。
@@ -98,9 +114,13 @@ public final class ListPlaybackManager {
     public var onAppearing: ((IndexPath, CGFloat) -> Void)?
     /// 播放中 cell 消失比例变化。
     public var onDisappearing: ((IndexPath, CGFloat) -> Void)?
+    /// 正式 Session 被 promote 换绑后回调，便于控制栏重新 `bind(session:)`。
+    public var onSessionReplaced: ((PlayerSession) -> Void)?
 
     /// 是否已对当前播放项触发过滑出处理，避免重复。
     private var hasTriggeredOutOfSight = false
+    /// 正式播放 Session 事件订阅（用于把 buffering 态同步给预加载池）。
+    private var cancelPlayingObserve: (() -> Void)?
 
     // MARK: - 初始化
 
@@ -117,6 +137,7 @@ public final class ListPlaybackManager {
         self.host = host
         self.dataSource = dataSource
         self.candidatePolicy = candidatePolicy
+        bindPlayingSessionEvents()
     }
 
     // MARK: - 滚动转发
@@ -137,19 +158,29 @@ public final class ListPlaybackManager {
 
     // MARK: - 播控
 
-    /// 在指定 indexPath 加载并播放。
+    /// 在指定 indexPath 加载并播放；优先 `preloadPool.promote`，再刷新后续预载窗口。
     public func play(at indexPath: IndexPath) {
         guard let dataSource, let media = dataSource.listPlaybackManager(self, mediaAt: indexPath),
               let container = dataSource.listPlaybackManager(self, containerAt: indexPath) else { return }
         dismissFloatingIfNeeded(attachTo: container)
-        host.attach(to: container)
         attachOverlay(to: container)
         playingIndexPath = indexPath
         hasTriggeredOutOfSight = false
-        session.load(media)
+
+        // 优先提升预载 Session，避免同 URL 二次 load 丢掉首帧缓冲
+        let preloadId = preloadDataSource?.listPlaybackManager(self, preloadIdAt: indexPath)
+        if let preloadId, let promoted = preloadPool?.promote(id: preloadId) {
+            adoptPromotedSession(promoted, container: container)
+        } else {
+            host.attach(to: container)
+            session.load(media)
+            session.play()
+        }
+
+        refreshPreloadWindow(after: indexPath)
     }
 
-    /// 停止播放并卸下 Host / 覆盖层。
+    /// 停止播放并卸下 Host / 覆盖层；同时取消预载窗口。
     public func stop() {
         dismissFloatingIfNeeded(attachTo: nil)
         detachOverlay()
@@ -157,6 +188,48 @@ public final class ListPlaybackManager {
         hasTriggeredOutOfSight = false
         session.stop()
         host.detach()
+        preloadPool?.cancelAll()
+    }
+
+    /// 按当前播放行刷新「之后 N 条」预载窗口。
+    public func refreshPreloadWindow(after indexPath: IndexPath) {
+        guard let preloadPool, let preloadDataSource else { return }
+        // 按各档位最大窗口要数；池内再按当前网络截断
+        let maxCount = max(
+            preloadPool.configuration.wifi.maxPreloadCount,
+            preloadPool.configuration.goodCellular.maxPreloadCount,
+            preloadPool.configuration.poorCellular.maxPreloadCount
+        )
+        let items = preloadDataSource.listPlaybackManager(self, preloadItemsAfter: indexPath, limit: maxCount)
+        preloadPool.updateWindow(items: items)
+    }
+
+    /// 采纳 promote 出来的 Session：停旧会话、换绑 Host、起播并通知控制栏。
+    private func adoptPromotedSession(_ promoted: PlayerSession, container: UIView) {
+        if session !== promoted {
+            session.stop()
+        }
+        host.replaceSession(promoted)
+        host.attach(to: container)
+        session = promoted
+        bindPlayingSessionEvents()
+        onSessionReplaced?(promoted)
+        promoted.play()
+    }
+
+    /// 订阅正式播放 Session：buffering 时让预载池降并发。
+    private func bindPlayingSessionEvents() {
+        cancelPlayingObserve?()
+        cancelPlayingObserve = session.observe { [weak self] event in
+            guard let self else { return }
+            guard case .stateChanged(let state) = event else { return }
+            switch state {
+            case .buffering:
+                self.preloadPool?.isPlayingBuffering = true
+            case .playing, .paused, .ready, .ended, .failed, .idle, .loading:
+                self.preloadPool?.isPlayingBuffering = false
+            }
+        }
     }
 
     // MARK: - 私有：候选与可见性

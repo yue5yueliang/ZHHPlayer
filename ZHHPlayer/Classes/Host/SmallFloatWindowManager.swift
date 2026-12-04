@@ -2,7 +2,7 @@
 //  SmallFloatWindowManager.swift
 //  ZHHPlayer
 //
-//  Created by 桃色三岁 on 11/30/2026.
+//  Created by 桃色三岁 on 2026/11/30.
 //  Copyright (c) 2026 桃色三岁. All rights reserved.
 //
 //  应用内可拖动小悬浮窗；把 Host 画面迁入/迁出，非系统画中画。

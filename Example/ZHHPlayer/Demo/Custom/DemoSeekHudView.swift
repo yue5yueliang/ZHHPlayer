@@ -2,7 +2,7 @@
 //  DemoSeekHudView.swift
 //  ZHHPlayer_Example
 //
-//  Created by 桃色三岁 on 11/30/2026.
+//  Created by 桃色三岁 on 2026/11/30.
 //  Copyright (c) 2026 桃色三岁. All rights reserved.
 //
 //  对齐集金贝 SeekHudView：长按快进时底部盖层 + 快进动画文案（Demo 无 Lottie，用 SF Symbol 脉冲代替）

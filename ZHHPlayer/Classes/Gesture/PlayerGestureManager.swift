@@ -2,7 +2,7 @@
 //  PlayerGestureManager.swift
 //  ZHHPlayer
 //
-//  Created by 桃色三岁 on 11/30/2026.
+//  Created by 桃色三岁 on 2026/11/30.
 //  Copyright (c) 2026 桃色三岁. All rights reserved.
 //
 //  手势意图管理：单击交给 UI，双击播控，水平 seek，竖直调亮度 / 音量。

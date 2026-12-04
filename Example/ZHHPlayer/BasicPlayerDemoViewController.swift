@@ -2,7 +2,7 @@
 //  BasicPlayerDemoViewController.swift
 //  ZHHPlayer_Example
 //
-//  Created by 桃色三岁 on 11/30/2026.
+//  Created by 桃色三岁 on 2026/11/30.
 //  Copyright (c) 2026 桃色三岁. All rights reserved.
 //
 //  普通播放页：切源 / 下一条 / 画中画 / Push 列表。

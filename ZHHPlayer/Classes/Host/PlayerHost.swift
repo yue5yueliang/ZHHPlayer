@@ -13,13 +13,13 @@ import UIKit
 /// 视频区归属管理器。
 ///
 /// 职责：把 `PlayerSession.videoView` 挂到指定 `containerView` 并铺满。
-/// 用法：列表、全屏、小窗切换容器时都走 `attach(to:)` / `detach()`。
+/// 用法：列表、全屏、小窗切换容器时都走 `attach(to:)` / `detach()`；预加载 `promote` 后用 `replaceSession` 换绑。
 @MainActor
 public final class PlayerHost {
     // MARK: - 依赖与状态
 
-    /// 绑定的播放会话。
-    public let session: PlayerSession
+    /// 绑定的播放会话；`replaceSession` 可换绑（预加载 promote）。
+    public private(set) var session: PlayerSession
     /// 当前挂载容器（壳）；未挂载时为 nil。
     public private(set) weak var containerView: UIView?
 
@@ -37,6 +37,18 @@ public final class PlayerHost {
     deinit {}
 
     // MARK: - 公开 API
+
+    /// 换绑 Session（预加载 `promote` 后用）。
+    ///
+    /// 先卸下旧 `videoView`，再绑新会话；若原先已有容器则自动重新 `attach`，避免黑一下。
+    public func replaceSession(_ session: PlayerSession) {
+        let container = containerView
+        detach()
+        self.session = session
+        if let container {
+            attach(to: container)
+        }
+    }
 
     /// 将稳定的 `videoView` 迁入容器并铺满。重复挂载同一容器不会重复创建约束。
     public func attach(to containerView: UIView) {

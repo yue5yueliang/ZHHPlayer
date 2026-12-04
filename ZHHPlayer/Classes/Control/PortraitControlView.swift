@@ -2,7 +2,7 @@
 //  PortraitControlView.swift
 //  ZHHPlayer
 //
-//  Created by 桃色三岁 on 11/30/2026.
+//  Created by 桃色三岁 on 2026/11/30.
 //  Copyright (c) 2026 桃色三岁. All rights reserved.
 //
 //  竖屏控制壳：标题 / 中心播停 / 底栏进度与全屏按钮；不直接订阅 Session。

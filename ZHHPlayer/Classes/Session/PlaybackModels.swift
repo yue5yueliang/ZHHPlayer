@@ -136,6 +136,8 @@ public enum PlayerEvent {
     case timeUpdated(current: TimeInterval, duration: TimeInterval)
     /// 缓冲到达时间点（秒）。
     case buffered(TimeInterval)
+    /// 预加载缓冲已达到目标秒数（由预加载池根据配置判定后也可自行使用）。
+    case preloadSatisfied(buffered: TimeInterval)
     /// 视频呈现尺寸变化。
     case presentationSizeChanged(CGSize)
 }

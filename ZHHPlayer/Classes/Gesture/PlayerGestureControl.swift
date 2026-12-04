@@ -2,7 +2,7 @@
 //  PlayerGestureControl.swift
 //  ZHHPlayer
 //
-//  Created by 桃色三岁 on 11/30/2026.
+//  Created by 桃色三岁 on 2026/11/30.
 //  Copyright (c) 2026 桃色三岁. All rights reserved.
 //
 //  纯手势识别层：只做识别与冲突处理，不解释成 seek / 音量 / 亮度。

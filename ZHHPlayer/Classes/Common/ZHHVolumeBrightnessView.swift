@@ -2,7 +2,7 @@
 //  ZHHVolumeBrightnessView.swift
 //  ZHHPlayer
 //
-//  Created by 桃色三岁 on 11/30/2026.
+//  Created by 桃色三岁 on 2026/11/30.
 //  Copyright (c) 2026 桃色三岁. All rights reserved.
 //
 //  音量 / 亮度调节时的居中提示条（图标 + 进度）。

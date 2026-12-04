@@ -2,7 +2,7 @@
 //  LandscapeRotationManager.swift
 //  ZHHPlayer
 //
-//  Created by 桃色三岁 on 11/30/2026.
+//  Created by 桃色三岁 on 2026/11/30.
 //  Copyright (c) 2026 桃色三岁. All rights reserved.
 //
 //  横屏全屏旋转管理：transform 动画与系统真横屏方向同步。

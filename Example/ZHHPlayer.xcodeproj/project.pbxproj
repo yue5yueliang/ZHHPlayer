@@ -13,7 +13,6 @@
 		607FACDD1AFB9204008FA782 /* Images.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDC1AFB9204008FA782 /* Images.xcassets */; };
 		607FACE01AFB9204008FA782 /* LaunchScreen.xib in Resources */ = {isa = PBXBuildFile; fileRef = 607FACDE1AFB9204008FA782 /* LaunchScreen.xib */; };
 		607FACEC1AFB9204008FA782 /* Tests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 607FACEB1AFB9204008FA782 /* Tests.swift */; };
-		E10000021AFB9204008FA782 /* MockPlayerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000011AFB9204008FA782 /* MockPlayerEngine.swift */; };
 		A20000011AFB9204008FA782 /* SceneDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000001AFB9204008FA782 /* SceneDelegate.swift */; };
 		A20000711AFB9204008FA782 /* demo_feed.json in Resources */ = {isa = PBXBuildFile; fileRef = A20000701AFB9204008FA782 /* demo_feed.json */; };
 		C10000000000000000000001 /* BasicPlayerDemoViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = C10000000000000000000002 /* BasicPlayerDemoViewController.swift */; };
@@ -66,9 +65,10 @@
 		D10000361AFB9204008FA782 /* DemoSeekHudView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000961AFB9204008FA782 /* DemoSeekHudView.swift */; };
 		D10000371AFB9204008FA782 /* DemoDouyinProgressView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000981AFB9204008FA782 /* DemoDouyinProgressView.swift */; };
 		D10000381AFB9204008FA782 /* DemoCommon.swift in Sources */ = {isa = PBXBuildFile; fileRef = A200009A1AFB9204008FA782 /* DemoCommon.swift */; };
-		E10000000000000000000001 /* DemoImageLoading.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000002 /* DemoImageLoading.swift */; };
 		D100003A1AFB9204008FA782 /* ClickPlayListViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D100003B1AFB9204008FA782 /* ClickPlayListViewController.swift */; };
 		D100003C1AFB9204008FA782 /* BaseListPlayerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = D100003D1AFB9204008FA782 /* BaseListPlayerViewController.swift */; };
+		E10000000000000000000001 /* DemoImageLoading.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000000000000000000002 /* DemoImageLoading.swift */; };
+		E10000021AFB9204008FA782 /* MockPlayerEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = E10000011AFB9204008FA782 /* MockPlayerEngine.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -92,7 +92,6 @@
 		607FACE51AFB9204008FA782 /* ZHHPlayer_Tests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ZHHPlayer_Tests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		607FACEA1AFB9204008FA782 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		607FACEB1AFB9204008FA782 /* Tests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Tests.swift; sourceTree = "<group>"; };
-		E10000011AFB9204008FA782 /* MockPlayerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockPlayerEngine.swift; sourceTree = "<group>"; };
 		71AAAA1830B7D2D6B0573DE3 /* Pods-ZHHPlayer_Example.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ZHHPlayer_Example.debug.xcconfig"; path = "Target Support Files/Pods-ZHHPlayer_Example/Pods-ZHHPlayer_Example.debug.xcconfig"; sourceTree = "<group>"; };
 		7246C54218C4E1B07645608F /* Pods-ZHHPlayer_Tests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ZHHPlayer_Tests.release.xcconfig"; path = "Target Support Files/Pods-ZHHPlayer_Tests/Pods-ZHHPlayer_Tests.release.xcconfig"; sourceTree = "<group>"; };
 		7EF7A8F230B691D100924219 /* ZHHMediaScrollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ZHHMediaScrollView.swift; sourceTree = "<group>"; };
@@ -146,13 +145,14 @@
 		A20000961AFB9204008FA782 /* DemoSeekHudView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoSeekHudView.swift; sourceTree = "<group>"; };
 		A20000981AFB9204008FA782 /* DemoDouyinProgressView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoDouyinProgressView.swift; sourceTree = "<group>"; };
 		A200009A1AFB9204008FA782 /* DemoCommon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoCommon.swift; sourceTree = "<group>"; };
-		E10000000000000000000002 /* DemoImageLoading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoImageLoading.swift; sourceTree = "<group>"; };
 		B26BD0964EBD28551B8CB777 /* Pods_ZHHPlayer_Example.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ZHHPlayer_Example.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		BD4BC65ED2F15858053C2A6A /* Pods-ZHHPlayer_Example.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-ZHHPlayer_Example.release.xcconfig"; path = "Target Support Files/Pods-ZHHPlayer_Example/Pods-ZHHPlayer_Example.release.xcconfig"; sourceTree = "<group>"; };
 		C10000000000000000000002 /* BasicPlayerDemoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BasicPlayerDemoViewController.swift; sourceTree = "<group>"; };
 		C10000000000000000000004 /* ListAutoPlayDemoViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ListAutoPlayDemoViewController.swift; sourceTree = "<group>"; };
 		D100003B1AFB9204008FA782 /* ClickPlayListViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClickPlayListViewController.swift; sourceTree = "<group>"; };
 		D100003D1AFB9204008FA782 /* BaseListPlayerViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseListPlayerViewController.swift; sourceTree = "<group>"; };
+		E10000000000000000000002 /* DemoImageLoading.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoImageLoading.swift; sourceTree = "<group>"; };
+		E10000011AFB9204008FA782 /* MockPlayerEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockPlayerEngine.swift; sourceTree = "<group>"; };
 		F1B1F2796F7A8141ABE6CE24 /* ZHHPlayer.podspec */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text; name = ZHHPlayer.podspec; path = ../ZHHPlayer.podspec; sourceTree = "<group>"; };
 		FCB87078BDC2945A24D40E2B /* Pods_ZHHPlayer_Tests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_ZHHPlayer_Tests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -555,9 +555,13 @@
 			inputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ZHHPlayer_Example/Pods-ZHHPlayer_Example-frameworks-${CONFIGURATION}-input-files.xcfilelist",
 			);
+			inputPaths = (
+			);
 			name = "[CP] Embed Pods Frameworks";
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-ZHHPlayer_Example/Pods-ZHHPlayer_Example-frameworks-${CONFIGURATION}-output-files.xcfilelist",
+			);
+			outputPaths = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;

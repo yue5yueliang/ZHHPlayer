@@ -112,6 +112,8 @@ public final class PlayerSession {
     private let notificationObserver = PlaybackNotificationObserver()
     /// 是否已注册远程播控，避免重复 addTarget。
     private var didEnableRemoteCommands = false
+    /// 本次 load 是否已发过 `preloadSatisfied`，避免缓冲进度重复回调。
+    private var didEmitPreloadSatisfied = false
 
     // MARK: - 初始化
 
@@ -164,6 +166,7 @@ public final class PlayerSession {
         engine.stop()
         currentMedia = resolved
         shouldResumeAfterLifecycle = false
+        didEmitPreloadSatisfied = false
         transition(to: .loading(resolved))
         engine.load(resolved, configuration: configuration)
     }
@@ -272,6 +275,13 @@ public final class PlayerSession {
             updateNowPlayingElapsed(current: current, duration: duration)
         case let .buffered(time):
             emit(.buffered(time))
+            // 缓冲达到配置的前向目标时发一次，供预加载池 / 业务判断「可出首帧段」
+            if !didEmitPreloadSatisfied,
+               configuration.preferredForwardBufferDuration > 0,
+               time >= configuration.preferredForwardBufferDuration {
+                didEmitPreloadSatisfied = true
+                emit(.preloadSatisfied(buffered: time))
+            }
         case let .presentationSizeChanged(size):
             emit(.presentationSizeChanged(size))
         case .ended:

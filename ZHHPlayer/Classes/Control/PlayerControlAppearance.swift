@@ -2,7 +2,7 @@
 //  PlayerControlAppearance.swift
 //  ZHHPlayer
 //
-//  Created by 桃色三岁 on 12/02/2026.
+//  Created by 桃色三岁 on 2026/12/2.
 //  Copyright (c) 2026 桃色三岁. All rights reserved.
 //
 //  控制层文案与外观配置；宿主可整体替换，避免写死中文/颜色。

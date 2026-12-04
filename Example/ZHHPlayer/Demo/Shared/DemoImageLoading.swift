@@ -2,7 +2,7 @@
 //  DemoImageLoading.swift
 //  ZHHPlayer_Example
 //
-//  Created by 桃色三岁 on 12/02/2026.
+//  Created by 桃色三岁 on 2026/12/2.
 //  Copyright (c) 2026 桃色三岁. All rights reserved.
 //
 //  Demo 侧远程图加载封装：统一走 Kingfisher，库内不负责下图。

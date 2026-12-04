@@ -491,7 +491,7 @@ private extension PlayerControlView {
             portraitControlView.updateProgress(value: session.progress, buffer: session.bufferProgress, currentTimeText: currentText, totalTimeText: totalText)
             landscapeControlView.updateProgress(value: session.progress, buffer: session.bufferProgress, currentTimeText: currentText, totalTimeText: totalText)
             bottomProgress.value = session.progress
-        case .buffered:
+        case .buffered, .preloadSatisfied:
             portraitControlView.updateBuffer(session.bufferProgress)
             landscapeControlView.updateBuffer(session.bufferProgress)
             bottomProgress.bufferValue = session.bufferProgress

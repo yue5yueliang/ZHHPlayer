@@ -2,7 +2,7 @@
 //  SceneDelegate.swift
 //  ZHHPlayer
 //
-//  Created by 桃色三岁 on 11/23/2026.
+//  Created by 桃色三岁 on 2026/11/23.
 //  Copyright (c) 2026 桃色三岁. All rights reserved.
 //
 
