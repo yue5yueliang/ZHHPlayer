@@ -10,12 +10,12 @@
 
 ## 安装
 
-当前版本：`1.0.0`。
+当前版本：`1.0.1`。
 
 ### CocoaPods
 
 ```ruby
-pod 'ZHHPlayer', '1.0.0'
+pod 'ZHHPlayer', '1.0.1'
 ```
 
 ### Swift Package Manager
@@ -24,12 +24,12 @@ Xcode → File → Add Package Dependencies，填入：
 
 `https://github.com/yue5yueliang/ZHHPlayer.git`
 
-选版本 `1.0.0`（可用 `Up to Next Major`）。
+选版本 `1.0.1`（可用 `Up to Next Major`）。
 
 或在 `Package.swift`：
 
 ```swift
-.package(url: "https://github.com/yue5yueliang/ZHHPlayer.git", from: "1.0.0")
+.package(url: "https://github.com/yue5yueliang/ZHHPlayer.git", from: "1.0.1")
 ```
 
 ## 快速开始

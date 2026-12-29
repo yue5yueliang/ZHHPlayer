@@ -2,7 +2,7 @@
 //  PlayerSession.swift
 //  ZHHPlayer
 //
-//  Created by 桃色三岁 on 11/30/2026.
+//  Created by 桃色三岁 on 2026/11/30.
 //  Copyright (c) 2026 桃色三岁. All rights reserved.
 //
 //  单媒体播放会话：状态机、播放意图与播放引擎之间的唯一协调点。
@@ -24,6 +24,8 @@ public final class PlayerSession {
     private static let playRecordLimit = 50
     /// 同一 URL 的播放进度记忆（秒）；仅当 `resumePlayRecord` 开启时读写。
     private static var playRecords: [String: TimeInterval] = [:]
+    /// 音频会话配置队列：`setCategory` / `setActive` 离开主线程，避免 iOS 27 Hang 警告。
+    private static let audioSessionQueue = DispatchQueue(label: "zhh.player.audio-session", qos: .userInitiated)
 
     // MARK: - 依赖与状态
 
@@ -400,12 +402,15 @@ public final class PlayerSession {
     /// 按配置激活播放用音频会话；失败不阻断播放。
     private func configureAudioSessionIfNeeded() {
         guard configuration.configuresAudioSession else { return }
-        let session = AVAudioSession.sharedInstance()
-        do {
-            try session.setCategory(.playback, mode: .moviePlayback)
-            try session.setActive(true)
-        } catch {
-            // 音频会话失败不阻断播放；业务可通过事件侧日志自行处理。
+        // 主线程同步激活会触发系统警告；会话失败仍不阻断后续 load
+        Self.audioSessionQueue.async {
+            let session = AVAudioSession.sharedInstance()
+            do {
+                try session.setCategory(.playback, mode: .moviePlayback)
+                try session.setActive(true)
+            } catch {
+                // 音频会话失败不阻断播放；业务可通过事件侧日志自行处理。
+            }
         }
     }
 

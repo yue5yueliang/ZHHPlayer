@@ -1,6 +1,6 @@
 Pod::Spec.new do |s|
   s.name             = 'ZHHPlayer'
-  s.version          = '1.0.0'
+  s.version          = '1.0.1'
   s.summary          = '纯 Swift 播放器框架：强类型播放会话、可替换内核与独立列表协调器。'
 
   s.description      = <<-DESC
